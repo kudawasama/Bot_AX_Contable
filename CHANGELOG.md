@@ -6,6 +6,43 @@ Todos los cambios relevantes de este proyecto. El formato sigue
 
 ---
 
+## [v-00.43.00] — 2026-11-27 (interfaz profesional: UI Pro en paralelo a la clásica)
+
+### Añadido
+- **`src/ui/pro/` — rediseño completo de la interfaz** sobre CustomTkinter, en un
+  paquete nuevo que **convive** con `gui_classic.py`: el lanzador de producción
+  (`Lanzar_Bot.bat` → `python -m src.ui.gui_classic`) no cambia ni un byte, así que
+  el bot en uso diario sigue arrancando igual. Arranque: `python -m src.ui.pro` o
+  `Lanzar_Bot_Pro.bat`.
+  - `theme.py`: tokens de diseño (paletas `DARK`/`LIGHT` con claves idénticas,
+    radios, espaciado, escala tipográfica), utilidades `mix`/`shade`/`parse_hex` y
+    `fit_to_screen()`, que recorta y centra la ventana dentro del monitor (en
+    1366x768 la ventana queda en 1300x678 y **nada** se sale de la vista).
+  - `widgets.py`: `KpiCard` (valor animado), `StatusOrb` (orbe pulsante por estado),
+    `ActivityChart` (curva de tasa de éxito con relleno), `LogConsole` (resaltado y
+    filtros), `NavItem`, `ActionRow`, `Toast`.
+  - `app.py`: `BotAXProApp` con sidebar (estado del motor, uptime, versión, sync
+    `git pull --ff-only`), tres vistas (Panel / Consola / Ajustes), reloj en vivo,
+    tema claro-oscuro (`Ctrl+T`) y atajos `F5` iniciar, `F6` detener, `F7`
+    pausar, `Ctrl+1..3` secciones.
+- `Lanzar_Bot_Pro.bat`: lanzador de la UI Pro (resuelve `pythonw.exe` evitando el
+  stub de WindowsApps y fija `PYTHONPATH`).
+- `customtkinter==5.2.2` en `requirements.txt` (solo lo importa la UI Pro; sin él la
+  GUI clásica sigue funcionando).
+- `tests/test_gui_pro.py` (14 pruebas): coherencia de ambas paletas, utilidades de
+  color, recorte de ventana a la pantalla, importación sin abrir ventana y
+  **contrato compartido con `BotAXGui`** (`start_bot`, `stop_bot`, `toggle_pause`,
+  `check_queue`, `log`, `run_bot_thread`, …). Suite total: **108 pruebas**.
+
+### Notas
+- El cambio de vista es instantáneo a propósito: la entrada deslizante con `place`
+  dejaba rectángulos fantasma en los canvas de CustomTkinter. El dinamismo se
+  concentra en los contadores animados, el orbe, el gráfico y los avisos (toast).
+- Sin cambios en `src/core/engine.py`, `src/services/vision.py` ni en los
+  defaults numéricos: la UI Pro reutiliza el mismo hilo y los mismos contadores.
+
+---
+
 ## [v-00.42.00] — 2026-11-19 (el bot ya lee los IDs que antes daba por ilegibles)
 
 ### Corregido

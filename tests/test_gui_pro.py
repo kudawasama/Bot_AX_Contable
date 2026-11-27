@@ -1,0 +1,118 @@
+"""Pruebas de los tokens y la API pública de la UI Pro (``src/ui/pro``).
+
+No crean ventanas: verifican que los módulos importan sin efectos secundarios y
+que las dos paletas exponen exactamente las mismas claves, de modo que el
+conmutador de tema nunca deje un color sin resolver.
+"""
+
+import inspect
+
+import pytest
+
+from src.ui.pro import theme as T
+
+
+class TestPaletas:
+    """Coherencia entre la paleta oscura y la clara."""
+
+    def test_mismas_claves_en_ambas_paletas(self):
+        """Dark y Light deben declarar el mismo conjunto de tokens."""
+        assert set(T.DARK) == set(T.LIGHT)
+
+    def test_paletas_registradas(self):
+        """``PALETTES`` debe exponer exactamente ``dark`` y ``light``."""
+        assert set(T.PALETTES) == {"dark", "light"}
+        assert T.PALETTES["dark"] is T.DARK
+        assert T.PALETTES["light"] is T.LIGHT
+
+    @pytest.mark.parametrize("nombre", ["dark", "light"])
+    def test_colores_hex_validos(self, nombre):
+        """Todos los tokens de color deben ser hexadecimales de 6 dígitos."""
+        for clave, valor in T.PALETTES[nombre].items():
+            assert isinstance(valor, str), f"{nombre}.{clave} no es str"
+            assert len(valor) == 7 and valor.startswith("#"), f"{nombre}.{clave}={valor!r}"
+            int(valor[1:], 16)  # Lanza ValueError si no es hexadecimal
+
+
+class TestUtilidades:
+    """Funciones de manipulación de color."""
+
+    def test_mix_extremos(self):
+        """``ratio`` 0 y 1 devuelven los colores originales."""
+        assert T.mix("#000000", "#ffffff", 0.0) == "#000000"
+        assert T.mix("#000000", "#ffffff", 1.0) == "#ffffff"
+
+    def test_mix_intermedio(self):
+        """La mezcla a la mitad de negro y blanco es gris."""
+        assert T.mix("#000000", "#ffffff", 0.5) == "#7f7f7f"
+
+    def test_shade_aclara_y_oscurece(self):
+        """``shade`` positivo aclara y negativo oscurece."""
+        assert T.shade("#808080", 0.5) > "#808080"
+        assert T.shade("#808080", -0.5) < "#808080"
+
+    def test_parse_hex(self):
+        """``parse_hex`` descompone el color en componentes RGB."""
+        assert T.parse_hex("#ff8000") == (255, 128, 0)
+
+    def test_escala_tipografica_completa(self):
+        """Todos los roles usados por la skin deben existir en la escala."""
+        for rol in ("h1", "h2", "h3", "body", "small", "tiny", "metric"):
+            assert rol in T.TYPE_SCALE
+
+    def test_ventana_cabe_en_1366x768(self):
+        """En 1366x768 la ventana debe quedar completamente dentro del monitor."""
+        ancho, alto, x, y = T.fit_to_screen(
+            T.WINDOW["w"], T.WINDOW["h"], 1366, 768
+        )
+        assert x >= 0 and y >= 0
+        assert x + ancho <= 1366
+        assert y + alto <= 768
+        assert alto >= T.WINDOW["min_h"], "el alto útil no puede bajar del mínimo"
+
+    def test_ventana_respeta_tamano_ideal_en_monitor_grande(self):
+        """En un monitor grande se conserva el tamaño ideal de diseño."""
+        ancho, alto, _, _ = T.fit_to_screen(T.WINDOW["w"], T.WINDOW["h"], 2560, 1440)
+        assert (ancho, alto) == (T.WINDOW["w"], T.WINDOW["h"])
+
+
+class TestContratoConElMotor:
+    """La UI Pro debe mantener el mismo contrato que la GUI clásica."""
+
+    def test_app_importable_sin_ventana(self):
+        """Importar ``app`` no debe instanciar Tk ni abrir ventanas."""
+        from src.ui.pro import app
+
+        assert hasattr(app, "BotAXProApp")
+        assert callable(app.main)
+
+    def test_api_compatible_con_gui_classic(self):
+        """Métodos que usa el motor/lanzadores existen en ambas clases."""
+        from src.ui.gui_classic import BotAXGui
+        from src.ui.pro.app import BotAXProApp
+
+        requeridos = (
+            "start_bot",
+            "stop_bot",
+            "toggle_pause",
+            "check_queue",
+            "log",
+            "run_bot_thread",
+            "run_setup",
+            "open_screenshots",
+            "open_logs",
+            "clear_errors",
+            "refresh_reset",
+        )
+        for nombre in requeridos:
+            assert hasattr(BotAXProApp, nombre), f"UI Pro no expone {nombre}"
+            assert hasattr(BotAXGui, nombre), f"GUI clásica no expone {nombre}"
+
+    def test_firma_de_run_bot_thread(self):
+        """``run_bot_thread`` no recibe argumentos en ninguna de las dos."""
+        from src.ui.gui_classic import BotAXGui
+        from src.ui.pro.app import BotAXProApp
+
+        for clase in (BotAXGui, BotAXProApp):
+            params = inspect.signature(clase.run_bot_thread).parameters
+            assert list(params) == ["self"]

@@ -79,10 +79,17 @@ Ajustar `ocr_region_offset` si los IDs de diario no se leen correctamente (offse
 
 ```bash
 python -m src.ui.gui_classic      # GUI clásica (la de uso diario)
+python -m src.ui.pro              # UI Pro (rediseño: sidebar, KPIs, gráfico y temas)
 python -m src.ui.gui_gemini       # GUI "Gemini Engine"
 ```
 
-O doble clic en `Lanzar_Bot.bat` (clásica) o `Lanzar_Bot_Registro.bat` (Gemini Engine).
+O doble clic en `Lanzar_Bot.bat` (clásica), `Lanzar_Bot_Pro.bat` (UI Pro) o
+`Lanzar_Bot_Registro.bat` (Gemini Engine).
+
+> 🎨 **UI Pro** (`src/ui/pro`, requiere `customtkinter`): mismo motor y mismo
+> contrato (`start_bot`/`stop_bot`/`toggle_pause`), pero con tres secciones
+> (Panel, Consola, Ajustes), KPIs animados, tasa de éxito en vivo, tema claro y
+> oscuro (`Ctrl+T`) y atajos `F5`/`F6`/`F7`. La GUI clásica queda intacta.
 
 > ℹ️ Los lanzadores comprueban que la unidad `H:` esté disponible y usan la ruta
 > fija del proyecto y de Python 3.12. Si el proyecto se mueve a otra unidad o a
@@ -183,6 +190,7 @@ ejecución ni la pantalla, así que se puede usar en cualquier momento.
 ```
 Bot_AX_Contable/
 ├── Lanzar_Bot.bat              # Lanzador → GUI clásica
+├── Lanzar_Bot_Pro.bat          # Lanzador → UI Pro (rediseño)
 ├── Lanzar_Bot_Registro.bat     # Lanzador → GUI Gemini Engine
 ├── Chequear_Salud_Bot.bat      # Chequeo de salud del bot (solo lectura)
 ├── src/
@@ -197,6 +205,7 @@ Bot_AX_Contable/
 │   └── ui/
 │       ├── gui_classic.py      # GUI principal (Tkinter)
 │       ├── gui_gemini.py       # GUI alternativa "Gemini Engine"
+│       ├── pro/                # UI Pro (CustomTkinter): theme, widgets, app
 │       └── area_selector.py    # Calibrador visual de sectores
 ├── scripts/
 │   ├── observer_analyze.py     # Análisis post-ejecución de logs/registros
@@ -236,7 +245,7 @@ Para bumpear manualmente: `python scripts/bump_version.py [patch|minor|major]`
 ## 🧪 Tests
 
 ```bash
-python -m pytest          # 18 pruebas: config + normalización de IDs
+python -m pytest          # 108 pruebas (config, visión, motor, GUI y UI Pro)
 python -m pytest -v
 ```
 

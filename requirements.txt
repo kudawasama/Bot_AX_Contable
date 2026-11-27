@@ -11,6 +11,10 @@ pytesseract==0.3.10
 pillow==11.3.0
 keyboard==0.13.5
 
+# Interfaz profesional (src/ui/pro). Es Python puro y NO la importa la GUI
+# clásica, así que el bot de producción funciona igual si no está instalada.
+customtkinter==5.2.2
+
 # Dependencias transitivas de PyAutoGUI fijadas para reproducibilidad
 PyScreeze==1.0.1
 MouseInfo==0.1.3
