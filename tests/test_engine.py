@@ -98,3 +98,59 @@ class TestHeartbeat:
             assert hilo.daemon is True
         finally:
             hilo.join(timeout=1)
+
+
+class _VigilanteFalso:
+    """Doble del anti-suspensión: anota si se arrancó y si se detuvo."""
+
+    instancias = []
+
+    def __init__(self, log=None) -> None:
+        self.log = log
+        self.arrancado = False
+        self.detenido = False
+        _VigilanteFalso.instancias.append(self)
+
+    def iniciar(self):
+        self.arrancado = True
+        return self
+
+    def detener(self, timeout: float = 2.0) -> None:
+        self.detenido = True
+
+
+class TestAntiSuspension:
+    """Incidente 2026-11-27: el PC se suspendía y el escritorio remoto mataba la sesión.
+
+    La causa era que el «temblor» usaba ``pyautogui.moveRel`` (``SetCursorPos``), que no
+    genera eventos de entrada y por tanto no reinicia el temporizador de inactividad de
+    Windows. Ahora la sesión entera queda cubierta por ``src/core/keepawake.py``.
+    """
+
+    def test_la_sesion_arranca_y_detiene_el_vigilante(self, monkeypatch, mock_pyautogui):
+        _preparar_ciclo(monkeypatch, mock_pyautogui)
+        _VigilanteFalso.instancias = []
+        monkeypatch.setattr(engine, "crear_vigilante", lambda log=None: _VigilanteFalso(log))
+
+        engine.run_bot(log_callback=lambda _mensaje: None, stop_event=threading.Event())
+
+        assert len(_VigilanteFalso.instancias) == 1, "la sesión debe crear un vigilante"
+        vigilante = _VigilanteFalso.instancias[0]
+        assert vigilante.arrancado is True
+        assert vigilante.detenido is True, "el vigilante no debe sobrevivir a la sesión"
+
+    def test_el_vigilante_se_detiene_aunque_el_motor_falle(self, monkeypatch, mock_pyautogui):
+        """Un error inesperado tampoco puede dejar el PC «clavado» despierto."""
+        _preparar_ciclo(monkeypatch, mock_pyautogui)
+        _VigilanteFalso.instancias = []
+        monkeypatch.setattr(engine, "crear_vigilante", lambda log=None: _VigilanteFalso(log))
+
+        def _explota(*_args, **_kwargs):
+            raise RuntimeError("fallo simulado en el ciclo")
+
+        # ``_actualizar_intentos_scroll`` se llama dentro del bucle principal, sin
+        # try/except local: el error llega al manejador general de ``run_bot``.
+        monkeypatch.setattr(engine, "_actualizar_intentos_scroll", _explota)
+        engine.run_bot(log_callback=lambda _mensaje: None, stop_event=threading.Event())
+
+        assert _VigilanteFalso.instancias[0].detenido is True

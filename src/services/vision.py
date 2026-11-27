@@ -12,6 +12,7 @@ from PIL import Image
 
 from src.core.config import TESSERACT_CMD
 from src.core.event_log import event_log
+from src.core.keepawake import temblor_cursor
 from src.core.logger import get_logger
 
 logger = get_logger()
@@ -386,20 +387,18 @@ def esperar_resultado_registro(
 
         ahora = time.time()
         # Temblor del cursor cada 12 s: mantiene despierta la pantalla durante las esperas
-        # largas (registros de hasta 824 s medidos). Cualquier desplazamiento REAL del cursor
-        # reinicia el temporizador de inactividad de Windows, el mismo que alimenta el
-        # protector de pantalla y el apagado del monitor; no importa que sea de 3 px.
+        # largas (registros de hasta 824 s medidos).
         #
-        # NO sustituir esto por SetThreadExecutionState/ctypes: el equipo corporativo bloquea
-        # las llamadas directas a la API de Windows (riesgo R-7 de
-        # docs/plans/plan-implementacion-mejoras.md). Tampoco usar moveRel(0, 0), que no
-        # genera evento de entrada y por tanto no reinicia el temporizador.
+        # IMPORTANTE (incidente 2026-11-27): el temblor DEBE usar mouse_event, no
+        # pyautogui.moveRel. Medido con GetLastInputInfo: tras moveRel (SetCursorPos) la
+        # inactividad seguía subiendo (11,5 s -> 12,0 s), o sea que NO reiniciaba el
+        # temporizador; con mouse_event bajó a 0,3 s. Por eso el equipo se suspendía y el
+        # escritorio remoto mataba la sesión. `temblor_cursor` encapsula la vía correcta.
+        #
+        # NO sustituir esto por SetThreadExecutionState/ctypes sueltos: el vigilante de la
+        # sesión (src/core/keepawake.py) ya lo pide; aquí solo se refuerza la inactividad.
         if ahora - ultimo_jiggle > 12:
-            try:
-                pyautogui.moveRel(3, 0)
-                pyautogui.moveRel(-3, 0)
-            except Exception:
-                pass
+            temblor_cursor()
             ultimo_jiggle = ahora
 
         # Captura única por iteración: se reutiliza para clasificar el aviso y para las

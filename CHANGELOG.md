@@ -6,6 +6,39 @@ Todos los cambios relevantes de este proyecto. El formato sigue
 
 ---
 
+## [v-00.44.00] — 2026-11-28 (correcciones: anti-suspensión real y botón Detener)
+
+### Corregido
+- **El PC se suspendía y el escritorio remoto mataba la sesión.** El anti-suspensión
+  "temblaba" el cursor con `pyautogui.moveRel`, que en Windows usa `SetCursorPos` y
+  **no genera eventos de entrada**: medido con `GetLastInputInfo`, la inactividad
+  seguía subiendo (11,5 s → 12,0 s). Nuevo módulo `src/core/keepawake.py`:
+  - `SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED)`
+    sostenido por un hilo vigilante (la llamada **sí** está permitida en esta máquina:
+    devuelve `0x80000000`, el estado previo).
+  - Temblor con `mouse_event(MOUSEEVENTF_MOVE, ±3, 0, 0, 0)` cada 25 s, que sí
+    reinicia `GetLastInputInfo` (medido: 0,3 s tras el temblor).
+  El vigilante se arranca en `run_bot` y se detiene en su `finally`, así que cubre
+  también las pausas y las fases de scroll/OCR, no solo las esperas de resultado.
+  Verificado en real: con `intervalo=8 s`, la inactividad máxima en 40 s fue de 8,0 s.
+- **El botón «Detener motor» de la UI Pro no detenía nada.** El botón cambiaba de
+  texto pero su comando seguía siendo `start_bot`, que retorna de inmediato si el
+  hilo está vivo. Ahora usa el despachador `_primary_action()` (inicia o detiene
+  según el estado real del hilo), y `stop_bot()` ya no fuerza `idle` antes de tiempo:
+  la interfaz pasa a reposo cuando el hilo del motor termina de verdad.
+
+### Cambiado
+- `esperar_resultado_registro` y el Paso D del motor usan `temblor_cursor()`; se
+  eliminó el temblor manual con `moveRel` en `src/services/vision.py`.
+- `docs/plans/plan-implementacion-mejoras.md` R-7: corregido con la medición real
+  (el riesgo afirmaba lo contrario y fue el origen del fallo).
+
+### Pruebas
+- `tests/test_keepawake.py` (10) y `TestAntiSuspension` en `tests/test_engine.py` (2):
+  133 pruebas en total.
+
+---
+
 ## [v-00.43.00] — 2026-11-27 (interfaz profesional: UI Pro en paralelo a la clásica)
 
 ### Añadido

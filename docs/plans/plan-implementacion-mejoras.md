@@ -209,36 +209,43 @@ desarrollo diario.
 - **Mitigación:** decidir el modelo (configuración versionada vs local) y limpiar
   `.gitignore` acorde. Verificar con `git ls-files | grep -E "config_sectores|blacklist"`.
 
-### R-7. El PC del trabajo bloquea las llamadas directas a la API de Windows
+### R-7. Anti-suspensión: el «temblor» con `moveRel` no funcionaba (CORREGIDO 2026-11-27)
 
-- **Hallazgo (2026-11-18):** la única defensa contra el apagado de pantalla / protector
-  durante las esperas largas es el **temblor del cursor** (`pyautogui.moveRel(3, 0)` +
-  `moveRel(-3, 0)` cada 12 s en `src/services/vision.py`). Funciona porque Windows no mide
-  *cuánto* se movió el mouse, sino si hubo un evento de entrada: cualquier desplazamiento
-  real reinicia el temporizador de inactividad que alimenta tanto el protector de pantalla
-  como el apagado del monitor (`[[GetLastInputInfo]]`).
-- **Lo que NO se puede hacer:** la alternativa "limpia" es
-  `kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_DISPLAY_REQUIRED | ES_SYSTEM_REQUIRED)`
-  vía `ctypes`, que mantiene pantalla y sistema despiertos sin mover nada. **Está descartado:
-  el equipo corporativo bloquea las llamadas directas a la API de Windows.** No proponerlo de
-  nuevo ni "optimizar" el temblor reemplazándolo por una llamada a `ctypes`/`win32api`:
-  en producción fallaría o quedaría bloqueada.
-- **Estado de la máquina donde se midió:** `ScreenSaveActive = 1`, `ScreenSaveTimeOut` no
-  definido (valor por defecto del sistema), `InactivityTimeoutSecs` (bloqueo de sesión por
-  directiva) **no definido** → no hay cierre de sesión forzado; `powercfg` no expone los GUID
-  `VIDEOIDLE`/`STANDBYIDLE` en esta imagen.
-- **Evidencia de que el temblor alcanza:** esperas de 300 s (2026-11-18 22:14) y de hasta
-  824 s (máximo medido sobre 2.051 registros) con contenido real en las capturas de pantalla,
-  es decir, sin pantalla apagada ni bloqueada.
-- **Precauciones al tocar ese bloque:**
-  1. El temblor debe ser un desplazamiento **real** de al menos 1 px: `moveRel(0, 0)` no
-     genera evento y no reinicia el temporizador.
+- **Hallazgo original (2026-11-18):** la única defensa contra el apagado de pantalla / protector
+  durante las esperas largas era el temblor del cursor (`pyautogui.moveRel(3, 0)` +
+  `moveRel(-3, 0)` cada 12 s en `src/services/vision.py`). Se suponía que cualquier
+  desplazamiento real reiniciaba `GetLastInputInfo`. **Era falso.**
+- **Medición (2026-11-27, equipo de producción, `GetLastInputInfo` antes/después):**
+
+  | Acción | Inactividad tras la acción | ¿Reinicia el temporizador? |
+  |---|---|---|
+  | `pyautogui.moveRel(3,0)` + `moveRel(-3,0)` (usa `SetCursorPos`) | 12,0 s (venía de 11,5 s) | **NO** |
+  | `mouse_event(MOUSEEVENTF_MOVE, ±3, 0, 0, 0)` | 0,3 s | **SÍ** |
+
+  `SetCursorPos` reposiciona el cursor pero **no genera un evento de entrada**, así que el
+  temporizador de inactividad siguió corriendo: el equipo se suspendía, el escritorio remoto
+  caía y con él la sesión y el proceso del bot.
+- **Corrección aplicada:** módulo `src/core/keepawake.py` con dos defensas complementarias:
+  1. `SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED)`
+     sostenido por el hilo vigilante durante toda la sesión. **Contra lo que decía este riesgo,
+     la llamada NO está bloqueada en esta máquina:** devuelve `0x80000000` (estado previo
+     `ES_CONTINUOUS`), es decir, el sistema la acepta.
+  2. Temblor del cursor con `mouse_event` (±3 px, ida y vuelta) cada 25 s, que sí reinicia
+     `GetLastInputInfo` (lo que vigilan el protector de pantalla y las directivas de
+     inactividad del dominio).
+  El vigilante se arranca en `run_bot` y se detiene en su `finally` (igual que el latido de
+  B2), de modo que cubre también las pausas y las fases sin esperas (scroll, OCR, clics).
+- **Verificación:** con `intervalo=8 s` la inactividad máxima observada durante 40 s fue de
+  8,0 s (se reinicia en cada latido); con `moveRel` crecía sin freno. Pruebas unitarias:
+  `tests/test_keepawake.py` y `TestAntiSuspension` en `tests/test_engine.py`.
+- **Precauciones al tocar este bloque:**
+  1. Debe ser `mouse_event`, **no** `SetCursorPos`/`moveRel` (medido: no reinicia nada).
   2. Ida y vuelta al mismo píxel (±3 px) para no alterar el *hover* del clic siguiente.
   3. Nunca mover el cursor fuera de la zona del último clic: un salto a otra zona puede caer
      sobre un control distinto del formulario de AX.
   4. Intervalo ≤ 60 s: los tiempos por defecto de protector/apagado se cuentan en minutos.
-- **Riesgo residual aceptado:** si alguna vez una directiva corporativa bloqueara la sesión
-  por inactividad *basándose en otra señal* (no en entrada de mouse/teclado), no habría
+- **Riesgo residual aceptado:** si una directiva corporativa bloqueara la sesión por
+  inactividad *basándose en otra señal* (no en entrada de mouse/teclado), no habría
   mitigación posible desde el bot; se detectaría por los timeouts de 20 min y las capturas
   de `logs/capturas/`.
 

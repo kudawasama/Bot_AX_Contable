@@ -7,6 +7,8 @@ conmutador de tema nunca deje un color sin resolver.
 
 import inspect
 import os
+import threading
+import types
 
 import pytest
 
@@ -151,3 +153,102 @@ class TestLanzadorUnico:
         contenido = self._bat()
         assert "import customtkinter" in contenido
         assert "if errorlevel 1" in contenido
+
+
+class _DoblePro:
+    """Doble sin ventana para probar el despachador del botón principal."""
+
+    def __init__(self, hilo_vivo: bool, estado: str) -> None:
+        self.bot_thread = types.SimpleNamespace(is_alive=lambda: hilo_vivo)
+        self._state = estado
+        self.llamadas = []
+
+    def start_bot(self) -> None:
+        self.llamadas.append("start")
+
+    def stop_bot(self) -> None:
+        self.llamadas.append("stop")
+
+
+class TestBotonPrincipal:
+    """El botón Iniciar/Detener debe despachar según el estado real (fallo 2026-11-27).
+
+    El botón cambiaba de texto a «Detener motor» pero seguía cableado a
+    ``start_bot``: al pulsarlo, ``start_bot`` retornaba porque el hilo estaba vivo
+    y el bot continuaba trabajando. Reportado en producción.
+    """
+
+    def _accion(self, hilo_vivo: bool, estado: str):
+        from src.ui.pro.app import BotAXProApp
+
+        doble = _DoblePro(hilo_vivo, estado)
+        BotAXProApp._primary_action(doble)
+        return doble.llamadas
+
+    def test_con_motor_corriendo_detiene(self):
+        assert self._accion(True, "running") == ["stop"]
+
+    def test_en_reposo_inicia(self):
+        assert self._accion(False, "idle") == ["start"]
+
+    def test_en_pausa_detiene(self):
+        assert self._accion(True, "paused") == ["stop"]
+
+    def test_estado_running_sin_hilo_tambien_detiene(self):
+        """Si el estado dice corriendo, el botón no debe volver a arrancar."""
+        assert self._accion(False, "running") == ["stop"]
+
+    def test_el_boton_usa_el_despachador(self):
+        """El comando del botón principal debe ser ``_primary_action``, no ``start_bot``."""
+        import inspect
+
+        from src.ui.pro.app import BotAXProApp
+
+        fuente = inspect.getsource(BotAXProApp)
+        assert "self._primary_action," in fuente
+        assert "\"▶   Iniciar motor\", self.start_bot" not in fuente
+
+
+class TestStopBot:
+    """``stop_bot`` no debe mentir: la interfaz pasa a reposo cuando el hilo muere."""
+
+    def _app(self, estado: str):
+        from src.ui.pro.app import BotAXProApp
+
+        class _App(_DoblePro):
+            stop_event = threading.Event()
+            pause_event = threading.Event()
+            _pause_mark = None
+            _session_paused = 0.0
+            toast = None
+            _refresh_state_widgets = lambda self: None
+
+            def log(self, _mensaje: str) -> None:
+                pass
+
+        app = _App(hilo_vivo=estado != "idle", estado=estado)
+        BotAXProApp.stop_bot(app)
+        return app
+
+    def test_activa_el_evento_de_parada(self):
+        app = self._app("running")
+        assert app.stop_event.is_set() is True
+
+    def test_no_fuerza_el_estado_a_idle(self):
+        """El estado lo pone el hilo al terminar, no el botón."""
+        app = self._app("running")
+        assert app._state == "running"
+
+    def test_en_reposo_no_hace_nada(self):
+        app = self._app("idle")
+        assert app.stop_event.is_set() is False
+
+    def test_limpia_la_pausa(self):
+        app = self._app("paused")
+        app.pause_event.set()
+        app = self._app("paused")
+        app.pause_event.set()
+        from src.ui.pro.app import BotAXProApp
+
+        BotAXProApp.stop_bot(app)
+        assert app.pause_event.is_set() is False

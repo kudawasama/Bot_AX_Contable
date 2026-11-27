@@ -501,7 +501,7 @@ class BotAXProApp:
         self.busy_bar.set(0)
 
         self.btn_primary = pill_button(
-            card.body, self.skin, "▶   Iniciar motor", self.start_bot,
+            card.body, self.skin, "▶   Iniciar motor", self._primary_action,
             color=self.skin.c("green"), height=52, font_role="h2",
         )
         self.btn_primary.pack(fill="x", pady=(0, T.SPACE["sm"]))
@@ -865,22 +865,41 @@ class BotAXProApp:
         self.bot_thread = threading.Thread(target=self.run_bot_thread, daemon=True)
         self.bot_thread.start()
 
+    def _primary_action(self) -> None:
+        """Ejecuta la acción del botón principal según el estado real del motor.
+
+        El botón cambia de texto (Iniciar / Detener) pero su comando es siempre
+        este despachador. Antes estaba cableado a ``start_bot`` y, al pulsar
+        "Detener motor", lo único que hacía era volver a llamar a ``start_bot``
+        (que retorna si el hilo sigue vivo): el bot seguía trabajando. Reportado
+        en producción el 2026-11-27.
+        """
+        hilo_vivo = self.bot_thread is not None and self.bot_thread.is_alive()
+        if hilo_vivo or self._state != "idle":
+            self.stop_bot()
+        else:
+            self.start_bot()
+
     def stop_bot(self) -> None:
-        """Solicita la detención ordenada del motor."""
-        if self._state == "idle":
+        """Solicita la detención ordenada del motor.
+
+        No fuerza el estado a ``idle``: el hilo del motor puede tardar unos
+        segundos en soltar el registro en curso. Es ``run_bot_thread`` quien, en
+        su ``finally``, deja la interfaz en reposo cuando el hilo realmente
+        termina. Así el botón sigue diciendo "Detener" mientras el bot aún corre
+        y no se puede volver a arrancar por error.
+        """
+        hilo_vivo = self.bot_thread is not None and self.bot_thread.is_alive()
+        if not hilo_vivo and self._state == "idle":
             return
         self.stop_event.set()
         self.pause_event.clear()
         if self._pause_mark is not None:
             self._session_paused += time.time() - self._pause_mark
             self._pause_mark = None
-        self._state = "idle"
-        self._session_start = None
-        self._session_paused = 0.0
-        self._refresh_state_widgets()
         self.log("Stopping engine ...")
         if self.toast is not None:
-            self.toast.show("Motor detenido", "warn")
+            self.toast.show("Deteniendo motor…", "warn")
 
     def toggle_pause(self) -> None:
         """Alterna pausa y reanudación del motor."""

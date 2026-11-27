@@ -253,7 +253,7 @@ Para bumpear manualmente: `python scripts/bump_version.py [patch|minor|major]`
 ## 🧪 Tests
 
 ```bash
-python -m pytest          # 112 pruebas (config, visión, motor, GUI y UI Pro)
+python -m pytest          # 133 pruebas (config, visión, motor, GUI, UI Pro y anti-suspensión)
 python -m pytest -v
 ```
 

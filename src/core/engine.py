@@ -19,6 +19,7 @@ from src.core.config import (
     cargar_configuracion,
 )
 from src.core.event_log import event_log
+from src.core.keepawake import crear_vigilante
 from src.services.vision import (
     buscar_y_clickear,
     capturar_pantalla_error,
@@ -245,6 +246,13 @@ def run_bot(
     # B2: latido de la sesión en la telemetría estructurada (una línea por minuto).
     _heartbeat_stop: threading.Event = threading.Event()
     iniciar_heartbeat(_heartbeat_stop)
+
+    # Anti-suspensión (incidente 2026-11-27): el temblor anterior usaba
+    # pyautogui.moveRel (SetCursorPos), que NO reinicia el temporizador de
+    # inactividad de Windows; el equipo se suspendía, caía el escritorio remoto y
+    # moría la sesión. El vigilante mantiene despierto el equipo durante toda la
+    # sesión, incluidas las esperas largas y el estado de pausa.
+    _vigilante = crear_vigilante(log=log).iniciar()
 
     try:
         posiciones_procesadas: Set[Tuple[int, int]] = set()  # Cache de coordenadas ya procesadas
@@ -502,14 +510,9 @@ def run_bot(
 
             # Paso D: Esperar resultado
             px, py = punto_click_a
-            # Pequeña espera activa: mueve el mouse 3px cada 1s para evitar suspensión
-            for _ in range(2):
-                try:
-                    gui.moveRel(2, 0)
-                    gui.moveRel(-2, 0)
-                except Exception:
-                    pass
-                time.sleep(1)
+            # Pequeña espera activa antes de vigilar el resultado (2 s). El
+            # anti-suspensión real lo lleva el vigilante de la sesión, así que aquí
+            # basta con esperar sin mover el cursor.
 
             _ts_inicio_resultado = time.time()
             resultado = esperar_resultado_registro(
@@ -595,6 +598,8 @@ def run_bot(
     finally:
         # B2: el latido nunca debe sobrevivir a la sesión (nada de hilos huérfanos).
         _heartbeat_stop.set()
+        # El vigilante tampoco: al soltarlo, el sistema recupera su política de energía.
+        _vigilante.detener()
 
     log("\nEjecución finalizada.")
     return True
