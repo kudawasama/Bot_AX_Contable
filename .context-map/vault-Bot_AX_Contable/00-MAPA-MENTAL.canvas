@@ -91,11 +91,20 @@
       "height": 50
     },
     {
+      "id": "573fd689-7be6-5402-85df-3cf768d112fa",
+      "type": "file",
+      "file": "4.0-RIESGOS/Archivos de alta complejidad src_ui_pro_app.py, scripts_observer_analyze.py, src_ui_pro_widgets.py.md",
+      "x": 1040,
+      "y": 60,
+      "width": 240,
+      "height": 50
+    },
+    {
       "id": "3240c685-fd09-503b-8a74-dbe7293f9cd1",
       "type": "file",
       "file": "4.0-RIESGOS/Atención el borrado quedó bloqueado en el diálogo de aprobación (se agotó el minuto sin respuesta). .md",
       "x": 1040,
-      "y": 60,
+      "y": 120,
       "width": 240,
       "height": 50
     },
@@ -104,7 +113,7 @@
       "type": "file",
       "file": "4.0-RIESGOS/Encontré un problema real y lo voy a arreglar con su prueba de regresión. Primero el diagnóstico exa.md",
       "x": 1040,
-      "y": 120,
+      "y": 180,
       "width": 240,
       "height": 50
     },
@@ -113,7 +122,7 @@
       "type": "file",
       "file": "4.0-RIESGOS/Entendido y aplicado solo Bot_AX_Contable. Y me quedo con el hallazgo más importante de la sesión, q.md",
       "x": 1040,
-      "y": 180,
+      "y": 240,
       "width": 240,
       "height": 50
     },
@@ -122,7 +131,7 @@
       "type": "file",
       "file": "4.0-RIESGOS/Hoy es 13 de octubre, 1102 — y el bot acaba de caerse (110152) por el mismo fail-safe. Verifico si m.md",
       "x": 1040,
-      "y": 240,
+      "y": 300,
       "width": 240,
       "height": 50
     },
@@ -131,7 +140,7 @@
       "type": "file",
       "file": "4.0-RIESGOS/Implemento T1 y T3. Leo el archivo actual para reescribirlo de una vez y sin riesgo de parches parci.md",
       "x": 1040,
-      "y": 300,
+      "y": 360,
       "width": 240,
       "height": 50
     }
@@ -190,14 +199,6 @@
       "fromNode": "fe1f0c36-2819-5b60-8dee-d620bf0c75e9",
       "fromSide": "right",
       "toNode": "12399099-9f2d-518e-85b2-16e3f46ba2c7",
-      "toSide": "left",
-      "label": ""
-    },
-    {
-      "id": "6d0d8cf9-766c-5896-9f9e-f614ead5a378",
-      "fromNode": "fe1f0c36-2819-5b60-8dee-d620bf0c75e9",
-      "fromSide": "right",
-      "toNode": "e1816036-41c7-5e0e-9431-47747735af62",
       "toSide": "left",
       "label": ""
     },
@@ -270,6 +271,22 @@
       "fromNode": "e1816036-41c7-5e0e-9431-47747735af62",
       "fromSide": "right",
       "toNode": "3b541638-1577-5b3b-9de3-2d73309e8fa1",
+      "toSide": "left",
+      "label": ""
+    },
+    {
+      "id": "855a7399-5897-5615-a169-83256f7aa080",
+      "fromNode": "e1816036-41c7-5e0e-9431-47747735af62",
+      "fromSide": "right",
+      "toNode": "573fd689-7be6-5402-85df-3cf768d112fa",
+      "toSide": "left",
+      "label": ""
+    },
+    {
+      "id": "843a5ea1-e598-5e7a-9492-54736cbf6b58",
+      "fromNode": "3b541638-1577-5b3b-9de3-2d73309e8fa1",
+      "fromSide": "right",
+      "toNode": "573fd689-7be6-5402-85df-3cf768d112fa",
       "toSide": "left",
       "label": ""
     },

@@ -1,7 +1,7 @@
 ---
 type: seccion
 subtype: ideas-completado-devops
-created: 2026-11-19T15:58:28
+created: 2026-11-27T12:51:01
 project: "Bot_AX_Contable"
 tags: [context-map, ideas, completado, devops]
 ---
@@ -14,8 +14,8 @@ Ideas **DEVOPS** en estado **Completas**: **3**
 
 ## Lista de Ideas
 
-- ✅ [[01-DEVOPS-01-03.md|Ahora el bloque principal (funciones nuevas + chequeo):]]
-- ✅ [[01-DEVOPS-01-03.md|Se bloqueó el último paso (crear/borrar un directorio temporal de demostración pide tu aprobación y no llegó respuesta), así que **no ejecuté nada más**. Te dejo el estado exacto y no avanzo sin tu OK]]
-- ✅ [[01-DEVOPS-01-03.md|Reinicio confirmado y todo cuadra. Verificación:]]
+- ✅ [[01-DEVOPS-01-03|Ahora el bloque principal (funciones nuevas + chequeo):]]
+- ✅ [[01-DEVOPS-01-03|Se bloqueó el último paso (crear/borrar un directorio temporal de demostración pide tu aprobación y no llegó respuesta), así que **no ejecuté nada más**. Te dejo el estado exacto y no avanzo sin tu OK]]
+- ✅ [[01-DEVOPS-01-03|Reinicio confirmado y todo cuadra. Verificación:]]
 ---
 [[2.3-Ideas-Completas|⬅ Volver a 2.3-Ideas-Completas-e-Implementadas]]

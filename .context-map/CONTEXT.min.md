@@ -16,16 +16,16 @@ Antes de tocar código, pregúntate y responde con el contexto del vault
 ## Resumen Ejecutivo
 
 **Proyecto**: Bot_AX_Contable
-**Nodos totales**: 91
-**Distribución**: BASE: 19, FUTURO: 3, CORRECCION: 29, CAMBIO: 7, IDEA: 26, RIESGO: 6, PRUEBA: 1
+**Nodos totales**: 95
+**Distribución**: BASE: 22, FUTURO: 3, CORRECCION: 29, CAMBIO: 7, IDEA: 26, RIESGO: 7, PRUEBA: 1
 **Readiness**: 94/100
 
 
 ## Estado del Proyecto
 
 - **Ideas**: 26 (features, conceptos)
-- **Bases**: 19 (fundamentos)
-- **Riesgos**: 6 (problemas potenciales)
+- **Bases**: 22 (fundamentos)
+- **Riesgos**: 7 (problemas potenciales)
 - **Cambios**: 7 (modificaciones)
 - **Pendientes**: 3 (tareas por hacer)
 - **Correcciones**: 29 (bugs/fixes)
@@ -41,7 +41,7 @@ Antes de tocar código, pregúntate y responde con el contexto del vault
 - Archivos de alta complejidad: scripts/observer_analyze.py, src/ui/gui_cl…
 - Encontré un problema real y lo voy a arreglar con su prueba de regresión…
 - Entendido y aplicado: solo Bot_AX_Contable. Y me quedo con el hallazgo m…
-_(+3 más en `4.0-RIESGOS/`)_
+_(+4 más en `4.0-RIESGOS/`)_
 
 ## 📝 Pendientes
 
@@ -61,5 +61,5 @@ _(+3 más en `4.0-RIESGOS/`)_
 ---
 
 > Este brief fue generado automáticamente por ContextMap IA.
-> Última compilación: 2026-11-19 15:58
+> Última compilación: 2026-11-27 12:51
 > Optimizado para Prompt Caching (Claude 3.7 Sonnet, Gemini 2.5 Pro/Flash, GPT-4o).

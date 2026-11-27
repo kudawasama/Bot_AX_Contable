@@ -3,7 +3,7 @@
 > `AGENTS.md` dice **QUÉ** hacer (normas) y `docs/GOBERNANZA-AGENTES.md` el
 > detalle; esta skill es el **CÓMO operativo**: comandos exactos, criterios de
 > calidad y metodología para escribir notas con alma.
-> Última actualización: 2026-11-19 15:58
+> Última actualización: 2026-11-27 12:51
 
 ---
 
@@ -13,12 +13,21 @@
 ctxmap refresh .     # = scan + build (preservando manuales) + check
 ```
 
+## 🩺 Auto-diagnóstico (antes de trabajar)
+
+```bash
+ctxmap doctor --json   # salud del entorno; si hay FAIL, repara o repórtalo
+```
+
+No ejecutes `--fix` sin confirmación explícita del usuario.
+
 ## 🧰 Comandos
 
 ```bash
 ctxmap scan .                  # escanear cambios del código -> nodos
 ctxmap build --brief           # regenerar vault + brief (SIN --clean)
 ctxmap check .                 # readiness + salud del vault
+ctxmap doctor --json           # salud del entorno (CLI, MCP, índice FTS5, skills, reglas)
 ctxmap search "<tema>"         # pasajes con citas (sin leer ficheros enteros)
 ctxmap import-git .            # historial de commits y decisiones
 ctxmap import-sessions         # sesiones de Hermes Agent

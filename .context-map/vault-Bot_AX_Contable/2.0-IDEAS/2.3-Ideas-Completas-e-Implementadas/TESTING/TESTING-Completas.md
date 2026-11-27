@@ -1,7 +1,7 @@
 ---
 type: seccion
 subtype: ideas-completado-testing
-created: 2026-11-19T15:58:28
+created: 2026-11-27T12:51:01
 project: "Bot_AX_Contable"
 tags: [context-map, ideas, completado, testing]
 ---
@@ -14,6 +14,6 @@ Ideas **TESTING** en estado **Completas**: **1**
 
 ## Lista de Ideas
 
-- ✅ [[01-TESTING-01-01.md|B5 en verde (71/71, 3 pruebas nuevas, ruff limpio). Ahora documento el lote y respaldo:]]
+- ✅ [[01-TESTING-01-01|B5 en verde (71/71, 3 pruebas nuevas, ruff limpio). Ahora documento el lote y respaldo:]]
 ---
 [[2.3-Ideas-Completas|⬅ Volver a 2.3-Ideas-Completas-e-Implementadas]]

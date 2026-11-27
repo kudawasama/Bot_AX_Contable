@@ -1,7 +1,7 @@
 ---
 type: ideas-completadas
 concept: GENERAL
-created: 2026-11-19T15:58:28
+created: 2026-11-27T12:51:01
 project: "Bot_AX_Contable"
 tags: ["context-map", "ideas", "completadas", "general"]
 ---

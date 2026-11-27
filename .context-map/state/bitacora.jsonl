@@ -1,0 +1,3 @@
+{"ts": "2026-11-27T12:07:45", "comando": "adapt", "exit": 0, "duracion_s": 2.85, "flags": ["revisar"], "autorizado": false}
+{"ts": "2026-11-27T12:18:40", "comando": "mcp", "exit": 0, "duracion_s": 632.15}
+{"ts": "2026-11-27T12:51:26", "comando": "refresh", "exit": 0, "duracion_s": 54.03, "notas": 53}

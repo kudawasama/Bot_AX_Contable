@@ -56,6 +56,12 @@ Bot_AX_Contable
       - Proyecto 'Bot_AX_Contable' — 182 archivos, 105037 líneas, sin entrypoints.
     - **BASE.020** Documentación principal: AGENTS.md `[class:chore, documentacion, proyecto]` completado | v1 | src: scanner | ev: Archivo: AGENTS.md
       - Documentación: Documentación principal: AGENTS.md.
+    - **BASE.024** Proyecto 'Bot_AX_Contable' — 189 archivos, 107673 líneas, entrypoints: 2 `[arquitectura, class:other, proyecto]` completado | v1 | src: scanner | ev: Cantidad: 189; Líneas de código: 107673
+      - Proyecto 'Bot_AX_Contable' — 189 archivos, 107673 líneas, entrypoints: 2.
+    - **BASE.023** Entrypoint: src\ui\pro\app.py `[class:other, cli, srcuipro]` completado | v1 | src: scanner | ev: Archivo: src\ui\pro\app.py
+      - Entrypoint del proyecto: `src\ui\pro\app.py`.
+    - **BASE.022** Entrypoint: src\ui\pro\__main__.py `[class:other, cli, srcuipro]` completado | v1 | src: scanner | ev: Archivo: src\ui\pro\__main__.py
+      - Entrypoint del proyecto: `src\ui\pro\__main__.py`.
 
 - **IDEA**
 
@@ -312,6 +318,8 @@ LO QUE ENCONTRÉ (y arreglé)
       - Idea o implementación relevante. Hoy es **13 de octubre, 11:02** — y el bot **acaba de caerse (11:01:52)** por el mismo fail-safe. Verifico si mi alerta nueva lo detecta en producción:.
     - **RIESGO.008** Atención: el borrado quedó **bloqueado** en el diálogo de aprobación (se agotó el minuto sin respuesta). No lo reintento sin tu OK explícito. Corrijo la redacción para que los documentos digan la verd `[anlisis, class:chore, revisarcommitsypendientess]` activo | v1 | src: chat | ev: —
       - Riesgo: Atención: el borrado quedó **bloqueado** en el diálogo de aprobación (se agotó el minuto sin respuesta). No lo reintento sin tu OK explícito. Corrijo la redacción para que los documentos digan la verd.
+    - **RIESGO.010** Archivos de alta complejidad: src/ui/pro/app.py, scripts/observer_analyze.py, src/ui/pro/widgets.py `[class:chore, riesgo]` activo | v1 | src: scanner | ev: Archivo: src/ui/pro/app.py; Archivo: scripts/observer_analyze.py; Archivo: src/ui/pro/widgets.py
+      - Zona de alta complejidad: Archivos de alta complejidad (8 total): src/ui/pro/app.py; scripts/observer_analyze.py; src/ui/pro/widgets.py.
 
 ## Conexiones
 
@@ -335,6 +343,7 @@ _(sin conexiones)_
 - RIESGO.006: Implemento T1 y T3. Leo el archivo actual para reescribirlo de una vez y sin riesgo de parches parciales:
 - IDEA.006: Hoy es **13 de octubre, 11:02** — y el bot **acaba de caerse (11:01:52)** por el mismo fail-safe. Verifico si mi alerta nueva lo detecta en producción:
 - RIESGO.008: Atención: el borrado quedó **bloqueado** en el diálogo de aprobación (se agotó el minuto sin respuesta). No lo reintento sin tu OK explícito. Corrijo la redacción para que los documentos digan la verd
+- RIESGO.010: Archivos de alta complejidad: src/ui/pro/app.py, scripts/observer_analyze.py, src/ui/pro/widgets.py
 
 ## Instrucciones para agentes
 

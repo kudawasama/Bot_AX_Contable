@@ -1,6 +1,7 @@
 ---
 type: conexiones
-created: 2026-11-19T15:58:28
+tags: ["conexiones"]
+created: 2026-11-27T12:51:01
 ---
 
 # 🔗 Todas las Conexiones
@@ -28,6 +29,7 @@ menciones cruzadas) — el mapa mental conectado.
 
 ### 🔗 Archivos de alta complejidad: scripts/observer_analyze.py, s
 
+- [[4.0-RIESGOS/Archivos de alta complejidad scripts_observer_analyze.py, src_ui_gui_classic.py, src_services_vision.md|Archivos de alta complejidad: scripts/observer_analyze.py, s]] ↔ [[4.0-RIESGOS/Archivos de alta complejidad src_ui_pro_app.py, scripts_observer_analyze.py, src_ui_pro_widgets.py.md|Archivos de alta complejidad: src/ui/pro/app.py, scripts/obs]]
 
 ### 🔗 event_log("scroll_performed", intento=intentos_scroll, metod
 
@@ -186,3 +188,7 @@ menciones cruzadas) — el mapa mental conectado.
 ### 🔗 B5 en verde (71/71, 3 pruebas nuevas, ruff limpio). Ahora do
 
 - [[2.0-IDEAS/2.3-Ideas-Completas-e-Implementadas/TESTING/TESTING-Completas.md|B5 en verde (71/71, 3 pruebas nuevas, ruff limpio). Ahora do]] ↔ [[4.0-RIESGOS/Encontré un problema real y lo voy a arreglar con su prueba de regresión. Primero el diagnóstico exa.md|Encontré un problema real y lo voy a arreglar con su prueba ]]
+
+### 🔗 Archivos de alta complejidad: src/ui/pro/app.py, scripts/obs
+
+- [[4.0-RIESGOS/Archivos de alta complejidad src_ui_pro_app.py, scripts_observer_analyze.py, src_ui_pro_widgets.py.md|Archivos de alta complejidad: src/ui/pro/app.py, scripts/obs]] ↔ [[4.0-RIESGOS/Archivos de alta complejidad scripts_observer_analyze.py, src_ui_gui_classic.py, src_services_vision.md|Archivos de alta complejidad: scripts/observer_analyze.py, s]]

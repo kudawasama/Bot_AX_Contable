@@ -1,8 +1,8 @@
 ---
 type: moc
-created: 2026-11-19T15:58:28
+created: 2026-11-27T12:51:01
 project: "Bot_AX_Contable"
-total_nodes: 91
+total_nodes: 95
 total_edges: 0
 tags: [context-map, indice, moc]
 ---
@@ -15,10 +15,10 @@ tags: [context-map, indice, moc]
 
 ## 📊 Métricas
 
-- 📦 Nodos Totales: **91**
-- 🧱 BASE: **19**
+- 📦 Nodos Totales: **95**
+- 🧱 BASE: **22**
 - 💡 IDEA: **26**
-- ⚠️ RIESGO: **6**
+- ⚠️ RIESGO: **7**
 - 🔄 CAMBIO/CORRECCION: **36**
 - 🔮 FUTURO: **3**
 - 🎯 HITO: **0**
@@ -46,9 +46,10 @@ tags: [context-map, indice, moc]
 - [[7.0-MANUAL/Diario/2026-10-13.md|2026-10-13]]
 - [[7.0-MANUAL/Diario/2026-10-14.md|2026-10-14]]
 - [[7.0-MANUAL/Diario/2026-11-19.md|2026-11-19]]
+- [[7.0-MANUAL/Diario/2026-11-27.md|2026-11-27]]
 
 ---
 
 ## 🏷️ Tags Principales
 
-`#anlisis` `#antigravity` `#arquitectura` `#botaxcontable` `#cambio` `#class:chore` `#class:docs` `#class:feature` `#class:fix` `#class:other` `#class:perf` `#class:update` `#correccion` `#documentacion` `#git` `#idea` `#implementacin` `#proyecto` `#revisarcommitsypendientess` `#riesgo`
+`#anlisis` `#antigravity` `#arquitectura` `#botaxcontable` `#cambio` `#class:chore` `#class:docs` `#class:feature` `#class:fix` `#class:other` `#class:perf` `#class:update` `#cli` `#correccion` `#documentacion` `#git` `#idea` `#implementacin` `#proyecto` `#revisarcommitsypendientess`

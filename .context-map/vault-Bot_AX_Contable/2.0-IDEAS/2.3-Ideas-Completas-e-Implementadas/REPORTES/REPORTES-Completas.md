@@ -1,7 +1,7 @@
 ---
 type: seccion
 subtype: ideas-completado-reportes
-created: 2026-11-19T15:58:28
+created: 2026-11-27T12:51:01
 project: "Bot_AX_Contable"
 tags: [context-map, ideas, completado, reportes]
 ---
@@ -14,6 +14,6 @@ Ideas **REPORTES** en estado **Completas**: **1**
 
 ## Lista de Ideas
 
-- ✅ [[01-REPORTES-01-01.md|Excelente. Verifico que la sesión nueva esté corriendo con el código nuevo y cómo arrancó:]]
+- ✅ [[01-REPORTES-01-01|Excelente. Verifico que la sesión nueva esté corriendo con el código nuevo y cómo arrancó:]]
 ---
 [[2.3-Ideas-Completas|⬅ Volver a 2.3-Ideas-Completas-e-Implementadas]]
