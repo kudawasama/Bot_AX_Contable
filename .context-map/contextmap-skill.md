@@ -3,7 +3,7 @@
 > `AGENTS.md` dice **QUÉ** hacer (normas) y `docs/GOBERNANZA-AGENTES.md` el
 > detalle; esta skill es el **CÓMO operativo**: comandos exactos, criterios de
 > calidad y metodología para escribir notas con alma.
-> Última actualización: 2026-11-27 12:51
+> Última actualización: 2026-11-27 16:02
 
 ---
 

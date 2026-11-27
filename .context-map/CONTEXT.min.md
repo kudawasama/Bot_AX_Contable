@@ -16,15 +16,15 @@ Antes de tocar código, pregúntate y responde con el contexto del vault
 ## Resumen Ejecutivo
 
 **Proyecto**: Bot_AX_Contable
-**Nodos totales**: 95
-**Distribución**: BASE: 22, FUTURO: 3, CORRECCION: 29, CAMBIO: 7, IDEA: 26, RIESGO: 7, PRUEBA: 1
+**Nodos totales**: 96
+**Distribución**: BASE: 23, FUTURO: 3, CORRECCION: 29, CAMBIO: 7, IDEA: 26, RIESGO: 7, PRUEBA: 1
 **Readiness**: 94/100
 
 
 ## Estado del Proyecto
 
 - **Ideas**: 26 (features, conceptos)
-- **Bases**: 22 (fundamentos)
+- **Bases**: 23 (fundamentos)
 - **Riesgos**: 7 (problemas potenciales)
 - **Cambios**: 7 (modificaciones)
 - **Pendientes**: 3 (tareas por hacer)
@@ -61,5 +61,5 @@ _(+4 más en `4.0-RIESGOS/`)_
 ---
 
 > Este brief fue generado automáticamente por ContextMap IA.
-> Última compilación: 2026-11-27 12:51
+> Última compilación: 2026-11-27 16:02
 > Optimizado para Prompt Caching (Claude 3.7 Sonnet, Gemini 2.5 Pro/Flash, GPT-4o).

@@ -1,8 +1,8 @@
 ---
 type: moc
-created: 2026-11-27T12:51:01
+created: 2026-11-27T16:02:22
 project: "Bot_AX_Contable"
-total_nodes: 95
+total_nodes: 96
 total_edges: 0
 tags: [context-map, indice, moc]
 ---
@@ -15,8 +15,8 @@ tags: [context-map, indice, moc]
 
 ## 📊 Métricas
 
-- 📦 Nodos Totales: **95**
-- 🧱 BASE: **22**
+- 📦 Nodos Totales: **96**
+- 🧱 BASE: **23**
 - 💡 IDEA: **26**
 - ⚠️ RIESGO: **7**
 - 🔄 CAMBIO/CORRECCION: **36**

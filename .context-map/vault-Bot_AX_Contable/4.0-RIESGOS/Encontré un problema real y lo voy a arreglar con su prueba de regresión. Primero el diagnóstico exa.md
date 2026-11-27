@@ -1,7 +1,7 @@
 ---
 type: riesgo
 status: activo
-created: 2026-11-27T12:51:01
+created: 2026-11-27T16:02:22
 project: "Bot_AX_Contable"
 tags: ["riesgo", "anlisis", "class:fix", "revisarcommitsypendientess"]
 source: "chat"

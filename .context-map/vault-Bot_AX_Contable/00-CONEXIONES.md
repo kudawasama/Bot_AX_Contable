@@ -1,7 +1,7 @@
 ---
 type: conexiones
 tags: ["conexiones"]
-created: 2026-11-27T12:51:01
+created: 2026-11-27T16:02:22
 ---
 
 # 🔗 Todas las Conexiones

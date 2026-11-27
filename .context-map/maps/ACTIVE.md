@@ -62,6 +62,8 @@ Bot_AX_Contable
       - Entrypoint del proyecto: `src\ui\pro\app.py`.
     - **BASE.022** Entrypoint: src\ui\pro\__main__.py `[class:other, cli, srcuipro]` completado | v1 | src: scanner | ev: Archivo: src\ui\pro\__main__.py
       - Entrypoint del proyecto: `src\ui\pro\__main__.py`.
+    - **BASE.025** Proyecto 'Bot_AX_Contable' — 190 archivos, 108784 líneas, entrypoints: 2 `[arquitectura, class:other, proyecto]` completado | v1 | src: scanner | ev: Cantidad: 190; Líneas de código: 108784
+      - Proyecto 'Bot_AX_Contable' — 190 archivos, 108784 líneas, entrypoints: 2.
 
 - **IDEA**
 
