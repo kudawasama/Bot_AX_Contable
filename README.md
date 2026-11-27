@@ -83,8 +83,17 @@ python -m src.ui.pro              # UI Pro (rediseño: sidebar, KPIs, gráfico y
 python -m src.ui.gui_gemini       # GUI "Gemini Engine"
 ```
 
-O doble clic en `Lanzar_Bot.bat` (clásica), `Lanzar_Bot_Pro.bat` (UI Pro) o
-`Lanzar_Bot_Registro.bat` (Gemini Engine).
+O con los lanzadores (un solo archivo para las dos primeras):
+
+```bat
+Lanzar_Bot.bat            :: GUI clásica (por defecto)   ← doble clic de siempre
+Lanzar_Bot.bat pro        :: UI Pro (rediseño)
+Lanzar_Bot.bat classic    :: fuerza la GUI clásica
+Lanzar_Bot_Registro.bat   :: GUI "Gemini Engine"
+```
+
+> 🛟 Si pides `pro` y falta `customtkinter`, el lanzador **avisa y abre la clásica**
+> en vez de dejar el bot sin interfaz.
 
 > 🎨 **UI Pro** (`src/ui/pro`, requiere `customtkinter`): mismo motor y mismo
 > contrato (`start_bot`/`stop_bot`/`toggle_pause`), pero con tres secciones
@@ -189,8 +198,7 @@ ejecución ni la pantalla, así que se puede usar en cualquier momento.
 
 ```
 Bot_AX_Contable/
-├── Lanzar_Bot.bat              # Lanzador → GUI clásica
-├── Lanzar_Bot_Pro.bat          # Lanzador → UI Pro (rediseño)
+├── Lanzar_Bot.bat              # Lanzador → GUI clásica (o UI Pro con "pro")
 ├── Lanzar_Bot_Registro.bat     # Lanzador → GUI Gemini Engine
 ├── Chequear_Salud_Bot.bat      # Chequeo de salud del bot (solo lectura)
 ├── src/
@@ -245,7 +253,7 @@ Para bumpear manualmente: `python scripts/bump_version.py [patch|minor|major]`
 ## 🧪 Tests
 
 ```bash
-python -m pytest          # 108 pruebas (config, visión, motor, GUI y UI Pro)
+python -m pytest          # 112 pruebas (config, visión, motor, GUI y UI Pro)
 python -m pytest -v
 ```
 

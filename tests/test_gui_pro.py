@@ -6,6 +6,7 @@ conmutador de tema nunca deje un color sin resolver.
 """
 
 import inspect
+import os
 
 import pytest
 
@@ -116,3 +117,37 @@ class TestContratoConElMotor:
         for clase in (BotAXGui, BotAXProApp):
             params = inspect.signature(clase.run_bot_thread).parameters
             assert list(params) == ["self"]
+
+
+class TestLanzadorUnico:
+    """El lanzador debe ser uno solo y elegir interfaz por argumento."""
+
+    RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    def _bat(self) -> str:
+        with open(os.path.join(self.RAIZ, "Lanzar_Bot.bat"), encoding="utf-8", errors="replace") as fh:
+            return fh.read()
+
+    def test_no_existe_un_bat_extra_para_la_ui_pro(self):
+        """El rediseño no añade un segundo .bat en la raíz."""
+        assert not os.path.exists(os.path.join(self.RAIZ, "Lanzar_Bot_Pro.bat"))
+
+    def test_el_lanzador_conoce_las_dos_interfaces(self):
+        """Debe poder arrancar la clásica y la UI Pro."""
+        contenido = self._bat()
+        assert "src.ui.gui_classic" in contenido
+        assert "src.ui.pro" in contenido
+
+    def test_por_defecto_abre_la_clasica(self):
+        """Sin argumentos el lanzador sigue apuntando a la GUI de uso diario."""
+        contenido = self._bat()
+        assert 'set "MODULO=src.ui.gui_classic"' in contenido
+        assert contenido.index('set "MODULO=src.ui.gui_classic"') < contenido.index(
+            'if /i "%MODO%"=="pro"'
+        )
+
+    def test_red_de_seguridad_si_falta_customtkinter(self):
+        """Si la UI Pro no puede importar, el lanzador cae a la clásica."""
+        contenido = self._bat()
+        assert "import customtkinter" in contenido
+        assert "if errorlevel 1" in contenido

@@ -13,7 +13,7 @@ Todos los cambios relevantes de este proyecto. El formato sigue
   paquete nuevo que **convive** con `gui_classic.py`: el lanzador de producción
   (`Lanzar_Bot.bat` → `python -m src.ui.gui_classic`) no cambia ni un byte, así que
   el bot en uso diario sigue arrancando igual. Arranque: `python -m src.ui.pro` o
-  `Lanzar_Bot_Pro.bat`.
+  `Lanzar_Bot.bat pro`.
   - `theme.py`: tokens de diseño (paletas `DARK`/`LIGHT` con claves idénticas,
     radios, espaciado, escala tipográfica), utilidades `mix`/`shade`/`parse_hex` y
     `fit_to_screen()`, que recorta y centra la ventana dentro del monitor (en
@@ -25,14 +25,16 @@ Todos los cambios relevantes de este proyecto. El formato sigue
     `git pull --ff-only`), tres vistas (Panel / Consola / Ajustes), reloj en vivo,
     tema claro-oscuro (`Ctrl+T`) y atajos `F5` iniciar, `F6` detener, `F7`
     pausar, `Ctrl+1..3` secciones.
-- `Lanzar_Bot_Pro.bat`: lanzador de la UI Pro (resuelve `pythonw.exe` evitando el
-  stub de WindowsApps y fija `PYTHONPATH`).
+- **Un solo lanzador**: `Lanzar_Bot.bat` acepta `pro` / `classic` (sin argumento
+  abre la clásica, como siempre), así que no hay un `.bat` extra en la raíz. Si se
+  pide `pro` y falla `import customtkinter` o falta `src/ui/pro`, avisa y abre la
+  clásica en lugar de dejar el bot sin interfaz.
 - `customtkinter==5.2.2` en `requirements.txt` (solo lo importa la UI Pro; sin él la
   GUI clásica sigue funcionando).
-- `tests/test_gui_pro.py` (14 pruebas): coherencia de ambas paletas, utilidades de
+- `tests/test_gui_pro.py` (18 pruebas): coherencia de ambas paletas, utilidades de
   color, recorte de ventana a la pantalla, importación sin abrir ventana y
   **contrato compartido con `BotAXGui`** (`start_bot`, `stop_bot`, `toggle_pause`,
-  `check_queue`, `log`, `run_bot_thread`, …). Suite total: **108 pruebas**.
+  `check_queue`, `log`, `run_bot_thread`, …). Suite total: **112 pruebas**.
 
 ### Notas
 - El cambio de vista es instantáneo a propósito: la entrada deslizante con `place`
